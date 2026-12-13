@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كازينو الفواكه | لعبة الأصدقاء</title>
+  <style>
+    :root {
+      --bg: #0f111a;
+      --panel: #191d2e;
+      --panel-2: #22273e;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f4f6fb;
+      --muted: #9aa4bf;
+      --gold: #f5b942;
+      --gold-dark: #c98b16;
+      --green: #22c55e;
+      --red: #ef4444;
+      --accent: #7c5cff;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(124, 92, 255, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 10%, rgba(245, 185, 66, 0.16), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    header {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), #ff6b4a);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      color: #111;
+      font-weight: 800;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .brand small {
+      color: var(--muted);
+      font-size: 0.8rem;
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .badge.online {
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-weight: 700;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #151208;
+    }
+
+    .btn-secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-success {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .player-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 14px;
+    }
+
+    .player-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .avatar-pill {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.07);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    select, input[type="text"], input[type="number"], input[type="password"] {
+      background: #121523;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      outline: none;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--gold);
+    }
+
+    .balance-box {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      background: rgba(245, 185, 66, 0.12);
+      border: 1px solid rgba(245, 185, 66, 0.3);
+      border-radius: 11px;
+      padding: 7px 13px;
+    }
+
+    .balance-box strong {
+      font-size: 1.25rem;
+      color: var(--gold);
+    }
+
+    .balance-box span {
+      font-size: 0.82rem;
+      color: #fde68a;
+    }
+
+    .reels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      background: #0d1019;
+      border: 2px solid rgba(245, 185, 66, 0.35);
+      border-radius: 16px;
+      padding: 18px 14px;
+      box-shadow: inset 0 6px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .reel {
+      height: 116px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, #1d2236, #131726 50%, #1d2236);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      font-size: 3.3rem;
+      user-select: none;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .reel.spinning {
+      animation: pulseReel 0.14s infinite alternate;
+      border-color: rgba(245, 185, 66, 0.55);
+    }
+
+    .reel.win {
+      border-color: var(--green);
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.32);
+    }
+
+    @keyframes pulseReel {
+      from { transform: translateY(-4px) scale(0.97); }
+      to { transform: translateY(4px) scale(1.03); }
+    }
+
+    .status-banner {
+      min-height: 44px;
+      border-radius: 11px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .status-banner.win {
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.4);
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    .status-banner.lose {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.09);
+    }
+
+    .bet-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bet-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .chip.active {
+      background: rgba(245, 185, 66, 0.2);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .spin-btn {
+      padding: 12px 28px;
+      font-size: 1.05rem;
+      min-width: 150px;
+    }
+
+    .paytable {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+      gap: 8px;
+    }
+
+    .pay-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 14px;
+      background: var(--panel-2);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      display: grid;
+      gap: 10px;
+      justify-items: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 14, 0.76);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .section-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .avatar-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .avatar-opt {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      background: #121523;
+      border: 1px solid var(--border);
+    }
+
+    .avatar-opt.selected {
+      border-color: var(--gold);
+      background: rgba(245, 185, 66, 0.2);
+    }
+
+    .admin-player {
+      background: #141827;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .error-text {
+      color: #fca5a5;
+      font-size: 0.84rem;
+      min-height: 18px;
+    }
+
+    .ok-text {
+      color: #86efac;
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">🍒</div>
+        <div>
+          <h1>كازينو الفواكه</h1>
+          <small>لعبة سلوت ترفيهية بين الأصدقاء بنظام كوينز افتراضية</small>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="syncBadge" class="badge">وضع الحفظ المحلي</span>
+        <button id="soundToggleBtn" class="btn-secondary" type="button">الصوت: مفعل</button>
+        <button id="openAdminBtn" class="btn-primary" type="button">لوحة المدير</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <div id="emptyPlayersBanner" class="empty-state" style="display:none;">
+          <div style="font-size:2rem;">👥</div>
+          <strong>لا يوجد لاعبون حالياً</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">أضف حساباً جديداً من لوحة المدير لبدء اللعب.</span>
+          <button id="emptyAddPlayerBtn" class="btn-primary" type="button">فتح لوحة المدير لإضافة لاعب</button>
+        </div>
+
+        <div id="gameArea" style="display:grid;gap:14px;">
+          <div class="player-bar">
+            <div class="player-select-wrap">
+              <div id="activeAvatar" class="avatar-pill">😎</div>
+              <div style="display:grid;gap:2px;flex:1;">
+                <label for="playerSelect" style="font-size:0.75rem;color:var(--muted);">الحساب النشط</label>
+                <select id="playerSelect"></select>
+              </div>
+            </div>
+            <div class="balance-box">
+              <strong id="activeBalance">0</strong>
+              <span>كوينز</span>
+            </div>
+          </div>
+
+          <div class="reels" aria-label="بكرات الفواكه">
+            <div id="reel0" class="reel">🍒</div>
+            <div id="reel1" class="reel">🍋</div>
+            <div id="reel2" class="reel">🍉</div>
+          </div>
+
+          <div id="statusBanner" class="status-banner">اختر قيمة الرهان واضغط على لف</div>
+
+          <div class="bet-controls">
+            <div class="bet-chips" id="betChips">
+              <button class="chip" data-bet="10" type="button">10</button>
+              <button class="chip active" data-bet="25" type="button">25</button>
+              <button class="chip" data-bet="50" type="button">50</button>
+              <button class="chip" data-bet="100" type="button">100</button>
+              <button class="chip" data-bet="250" type="button">250</button>
+            </div>
+            <button id="spinBtn" class="btn-primary spin-btn" type="button">لف البكرات (25)</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:0.85rem;color:var(--muted);margin-bottom:8px;">جدول المضاعفات (3 رموز متطابقة، وأي رمزين متطابقين يعيدان 1.5x)</div>
+          <div class="paytable" id="paytable"></div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <h2 style="font-size:1.02rem;">سجل اللفات الأخيرة</h2>
+          <button id="clearHistoryBtn" class="btn-secondary" style="padding:5px 10px;font-size:0.8rem;" type="button">مسح السجل</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- لوحة المدير -->
+  <div id="adminModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="adminTitle" style="font-size:1.15rem;">لوحة المدير وشحن الكوينز</h2>
+        <button id="closeAdminBtn" class="btn-secondary" type="button">إغلاق</button>
+      </div>
+
+      <div id="adminLockView" class="section-box">
+        <p style="font-size:0.9rem;color:var(--muted);">أدخل رمز PIN للمدير (الافتراضي: <code>1234</code>).</p>
+        <div class="row">
+          <input id="pinInput" type="password" placeholder="رمز PIN" style="flex:1;min-width:160px;" />
+          <button id="unlockAdminBtn" class="btn-primary" type="button">دخول</button>
+        </div>
+        <div id="pinError" class="error-text"></div>
+      </div>
+
+      <div id="adminPanelView" style="display:none;gap:14px;">
+        <div class="section-box">
+          <strong>إضافة حساب لاعب جديد</strong>
+          <div class="row">
+            <input id="newPlayerName" type="text" placeholder="اسم اللاعب" style="flex:1;min-width:170px;" maxlength="24" />
+            <input id="newPlayerCoins" type="number" min="0" step="10" value="500" style="width:120px;" title="الرصيد الافتتاحي" />
+            <button id="addPlayerBtn" class="btn-primary" type="button">إضافة الحساب</button>
+          </div>
+          <div class="avatar-picker" id="avatarPicker"></div>
+          <div id="addPlayerError" class="error-text"></div>
+        </div>
+
+        <div class="section-box">
+          <strong>إدارة اللاعبين وشحن/خصم الكوينز</strong>
+          <div id="adminPlayersList" style="display:grid;gap:8px;"></div>
+        </div>
+
+        <div class="section-box">
+          <strong>تغيير رمز PIN للمدير</strong>
+          <div class="row">
+            <input id="newPinInput" type="password" placeholder="رمز PIN جديد (4 أرقام أو أكثر)" style="flex:1;min-width:180px;" />
+            <button id="savePinBtn" class="btn-secondary" type="button">حفظ الرمز</button>
+          </div>
+          <div id="pinSaveMsg" class="ok-text"></div>
+        </div>
+
+        <div class="section-box">
+          <strong>مزامنة سحابية اختيارية (نقطة REST JSON)</strong>
+          <p style="font-size:0.82rem;color:var(--muted);">اترك الرابط فارغاً للعمل بالذاكرة المحلية، أو ضع رابط مستند JSON يدعم GET و PUT لمزامنة الأرصدة والحسابات بين الأجهزة.</p>
+          <div class="row">
+            <input id="cloudUrlInput" type="text" placeholder="https://example.com/fruit-casino-state.json" style="flex:1;min-width:220px;" />
+            <button id="saveCloudBtn" class="btn-secondary" type="button">حفظ ومزامنة</button>
+          </div>
+          <div id="cloudMsg" style="font-size:0.82rem;color:var(--muted);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد حذف لاعب -->
+  <div id="confirmDeleteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+    <div class="modal" style="max-width:420px;">
+      <h3 id="deleteTitle">تأكيد حذف الحساب</h3>
+      <p id="confirmDeleteText" style="color:var(--muted);font-size:0.94rem;"></p>
+      <div class="row" style="justify-content:flex-end;">
+        <button id="cancelDeleteBtn" class="btn-secondary" type="button">إلغاء</button>
+        <button id="confirmDeleteBtn" class="btn-danger" type="button">حذف نهائي</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "fruit_casino_friends_v2";
+    const AVATARS = ["😎", "🦊", "🐼", "🦁", "🐸", "🐯", "🦄", "🐙", "👑", "🔥"];
+    const SYMBOLS = [
+      { icon: "🍒", name: "كرز", mult: 3, weight: 28 },
+      { icon: "🍋", name: "ليمون", mult: 4, weight: 24 },
+      { icon: "🍊", name: "برتقال", mult: 5, weight: 19 },
+      { icon: "🍇", name: "عنب", mult: 8, weight: 14 },
+      { icon: "🍉", name: "بطيخ", mult: 12, weight: 10 },
+      { icon: "7️⃣", name: "سبعة ذهبية", mult: 25, weight: 5 }
+    ];
+
+    const defaultState = {
+      pin: "1234",
+      cloudUrl: "",
+      activePlayerId: "p1",
+      players: [
+        { id: "p1", name: "أحمد", avatar: "😎", coins: 1000 },
+        { id: "p2", name: "سارة", avatar: "🦊", coins: 1000 },
+        { id: "p3", name: "خالد", avatar: "🦁", coins: 1000 }
+      ],
+      history: []
+    };
+
+    let state = loadLocalState();
+    let selectedBet = 25;
+    let selectedAvatar = AVATARS[0];
+    let spinning = false;
+    let soundEnabled = true;
+    let adminUnlocked = false;
+    let pendingDeleteId = null;
+    let audioCtx = null;
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          pin: typeof parsed.pin === "string" && parsed.pin.trim() ? parsed.pin : "1234",
+          cloudUrl: typeof parsed.cloudUrl === "string" ? parsed.cloudUrl : "",
+          activePlayerId: parsed.activePlayerId ?? null,
+          players: Array.isArray(parsed.players) ? parsed.players : [],
+          history: Array.isArray(parsed.history) ? parsed.history.slice(0, 40) : []
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+      if (state.cloudUrl) {
+        pushCloudState();
+      }
+    }
+
+    async function pullCloudState() {
+      if (!state.cloudUrl) {
+        updateSyncBadge(false, "وضع الحفظ المحلي");
+        return;
+      }
+      try {
+        const res = await fetch(state.cloudUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const remote = await res.json();
+        if (remote && Array.isArray(remote.players)) {
+          state = {
+            ...state,
+            ...remote,
+            cloudUrl: state.cloudUrl
+          };
+          ensureActivePlayer();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderAll();
+          updateSyncBadge(true, "متصل بالمزامنة السحابية");
+        }
+      } catch {
+        updateSyncBadge(false, "تعذرت المزامنة (محلي)");
+      }
+    }
+
+    async function pushCloudState() {
+      if (!state.cloudUrl) return;
+      try {
+        const payload = {
+          pin: state.pin,
+          activePlayerId: state.activePlayerId,
+          players: state.players,
+          history: state.history
+        };
+        const res = await fetch(state.cloudUrl, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        updateSyncBadge(res.ok, res.ok ? "متصل بالمزامنة السحابية" : "تعذرت المزامنة (محلي)");
+      } catch {
+        updateSyncBadge(false, "تعذرت المزامنة (محلي)");
+      }
+    }
+
+    function updateSyncBadge(online, text) {
+      const badge = document.getElementById("syncBadge");
+      badge.textContent = text;
+      badge.classList.toggle("online", online);
+    }
+
+    function beep(freq = 440, duration = 0.08, type = "sine", gainVal = 0.06) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.value = gainVal;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch {}
+    }
+
+    function pickSymbol() {
+      const total = SYMBOLS.reduce((s, item) => s + item.weight, 0);
+      let r = Math.random() * total;
+      for (const sym of SYMBOLS) {
+        r -= sym.weight;
+        if (r <= 0) return sym;
+      }
+      return SYMBOLS[0];
+    }
+
+    function ensureActivePlayer() {
+      if (state.players.length === 0) {
+        state.activePlayerId = null;
+        return null;
+      }
+      let active = state.players.find(p => p.id === state.activePlayerId);
+      if (!active) {
+        active = state.players[0];
+        state.activePlayerId = active.id;
+      }
+      return active;
+    }
+
+    function renderPaytable() {
+      const el = document.getElementById("paytable");
+      el.innerHTML = SYMBOLS.map(s => `
+        <div class="pay-item">
+          <span>${s.icon} ${s.icon} ${s.icon}</span>
+          <strong style="color:var(--gold);">${s.mult}x</strong>
+        </div>
+      `).join("");
+    }
+
+    function renderAvatarPicker() {
+      const el = document.getElementById("avatarPicker");
+      el.innerHTML = AVATARS.map(av => `
+        <button type="button" class="avatar-opt ${av === selectedAvatar ? "selected" : ""}" data-avatar="${av}">${av}</button>
+      `).join("");
+      el.querySelectorAll(".avatar-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedAvatar = btn.dataset.avatar;
+          renderAvatarPicker();
+        });
+      });
+    }
+
+    function renderGame() {
+      const active = ensureActivePlayer();
+      const emptyBanner = document.getElementById("emptyPlayersBanner");
+      const gameArea = document.getElementById("gameArea");
+
+      if (!active) {
+        emptyBanner.style.display = "grid";
+        gameArea.style.display = "none";
+        return;
+      }
+
+      emptyBanner.style.display = "none";
+      gameArea.style.display = "grid";
+
+      const select = document.getElementById("playerSelect");
+      select.innerHTML = state.players.map(p =>
+        `<option value="${p.id}" ${p.id === active.id ? "selected" : ""}>${escapeHtml(p.name)} (${p.coins} كوينز)</option>`
+      ).join("");
+
+      document.getElementById("activeAvatar").textContent = active.avatar || "😎";
+      document.getElementById("activeBalance").textContent = active.coins.toLocaleString("en-US");
+      document.getElementById("spinBtn").textContent = `لف البكرات (${selectedBet})`;
+      document.getElementById("spinBtn").disabled = spinning || active.coins < selectedBet;
+    }
+
+    function renderHistory() {
+      const list = document.getElementById("historyList");
+      if (state.history.length === 0) {
+        list.innerHTML = `<div style="color:var(--muted);font-size:0.86rem;text-align:center;padding:18px 8px;">لا توجد لفات مسجلة بعد.</div>`;
+        return;
+      }
+      list.innerHTML = state.history.map(item => `
+        <div class="history-item">
+          <div>
+            <strong>${escapeHtml(item.player)}</strong>
+            <span style="margin:0 6px;">${item.icons.join(" ")}</span>
+          </div>
+          <strong style="color:${item.net >= 0 ? "#86efac" : "#fca5a5"};">
+            ${item.net >= 0 ? "+" + item.net : item.net}
+          </strong>
+        </div>
+      `).join("");
+    }
+
+    function renderAdminPlayers() {
+      const list = document.getElementById("adminPlayersList");
+      if (state.players.length === 0) {
+        list.innerHTML = `<div style="color:var(--muted);font-size:0.88rem;">لا توجد حسابات حالياً. أضف أول لاعب من الأعلى.</div>`;
+        return;
+      }
+      list.innerHTML = state.players.map(p => `
+        <div class="admin-player">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <span style="font-size:20px;">${p.avatar || "😎"}</span>
+            <div>
+              <strong>${escapeHtml(p.name)}</strong>
+              <div style="font-size:0.82rem;color:var(--gold);">${p.coins.toLocaleString("en-US")} كوينز</div>
+            </div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn-success" data-delta="100" data-id="${p.id}">+100</button>
+            <button type="button" class="btn-success" data-delta="500" data-id="${p.id}">+500</button>
+            <button type="button" class="btn-secondary" data-delta="-100" data-id="${p.id}">-100</button>
+            <button type="button" class="btn-danger" data-delete="${p.id}">حذف</button>
+          </div>
+        </div>
+      `).join("");
+
+      list.querySelectorAll("[data-delta]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          const delta = Number(btn.dataset.delta);
+          const target = state.players.find(p => p.id === id);
+          if (!target) return;
+          target.coins = Math.max(0, target.coins + delta);
+          beep(delta > 0 ? 660 : 280, 0.07, "triangle");
+          saveState();
+          renderAll();
+        });
+      });
+
+      list.querySelectorAll("[data-delete]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = state.players.find(p => p.id === btn.dataset.delete);
+          if (!target) return;
+          pendingDeleteId = target.id;
+          document.getElementById("confirmDeleteText").textContent =
+            `هل تريد حذف حساب "${target.name}" برصيده الحالي (${target.coins} كوينز)؟`;
+          document.getElementById("confirmDeleteModal").classList.add("open");
+        });
+      });
+    }
+
+    function renderAll() {
+      renderGame();
+      renderHistory();
+      if (adminUnlocked) {
+        renderAdminPlayers();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function spin() {
+      const active = ensureActivePlayer();
+      if (!active || spinning) return;
+      const banner = document.getElementById("statusBanner");
+      if (active.coins < selectedBet) {
+        banner.className = "status-banner lose";
+        banner.textContent = "رصيدك غير كافٍ لهذا الرهان. اطلب شحن كوينز من المدير.";
+        return;
+      }
+
+      spinning = true;
+      active.coins -= selectedBet;
+      saveState();
+      renderGame();
+
+      const reelEls = [0, 1, 2].map(i => document.getElementById("reel" + i));
+      reelEls.forEach(el => {
+        el.classList.remove("win");
+        el.classList.add("spinning");
+      });
+      banner.className = "status-banner";
+      banner.textContent = "جارٍ لف البكرات...";
+
+      const ticker = setInterval(() => {
+        reelEls.forEach(el => {
+          el.textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)].icon;
+        });
+        beep(320 + Math.random() * 140, 0.04, "square", 0.025);
+      }, 90);
+
+      setTimeout(() => {
+        clearInterval(ticker);
+        const results = [pickSymbol(), pickSymbol(), pickSymbol()];
+        reelEls.forEach((el, idx) => {
+          el.classList.remove("spinning");
+          el.textContent = results[idx].icon;
+        });
+
+        let payout = 0;
+        if (results[0].icon === results[1].icon && results[1].icon === results[2].icon) {
+          payout = selectedBet * results[0].mult;
+          reelEls.forEach(el => el.classList.add("win"));
+        } else if (
+          results[0].icon === results[1].icon ||
+          results[1].icon === results[2].icon ||
+          results[0].icon === results[2].icon
+        ) {
+          payout = Math.round(selectedBet * 1.5);
+        }
+
+        if (payout > 0) {
+          active.coins += payout;
+          banner.className = "status-banner win";
+          banner.textContent = `مبروك يا ${active.name}! ربحت ${payout} كوينز`;
+          beep(523, 0.09, "triangle", 0.08);
+          setTimeout(() => beep(659, 0.12, "triangle", 0.08), 90);
+        } else {
+          banner.className = "status-banner lose";
+          banner.textContent = `حظاً أوفر في اللفة القادمة (-${selectedBet} كوينز)`;
+          beep(220, 0.14, "sawtooth", 0.04);
+        }
+
+        state.history.unshift({
+          player: active.name,
+          icons: results.map(r => r.icon),
+          net: payout - selectedBet
+        });
+        state.history = state.history.slice(0, 40);
+
+        spinning = false;
+        saveState();
+        renderAll();
+      }, 950);
+    }
+
+    // الأحداث
+    document.getElementById("playerSelect").addEventListener("change", e => {
+      state.activePlayerId = e.target.value;
+      saveState();
+      renderGame();
+    });
+
+    document.getElementById("betChips").addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn || spinning) return;
+      selectedBet = Number(btn.dataset.bet);
+      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === btn));
+      renderGame();
+    });
+
+    document.getElementById("spinBtn").addEventListener("click", spin);
+
+    document.getElementById("soundToggleBtn").addEventListener("click", e => {
+      soundEnabled = !soundEnabled;
+      e.target.textContent = soundEnabled ? "الصوت: مفعل" : "الصوت: مكتوم";
+    });
+
+    document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+      state.history = [];
+      saveState();
+      renderHistory();
+    });
+
+    function openAdminModal() {
+      document.getElementById("adminModal").classList.add("open");
+      document.getElementById("pinError").textContent = "";
+      document.getElementById("pinSaveMsg").textContent = "";
+      document.getElementById("addPlayerError").textContent = "";
+      document.getElementById("cloudUrlInput").value = state.cloudUrl || "";
+      document.getElementById("adminLockView").style.display = adminUnlocked ? "none" : "grid";
+      document.getElementById("adminPanelView").style.display = adminUnlocked ? "grid" : "none";
+      if (adminUnlocked) {
+        renderAvatarPicker();
+        renderAdminPlayers();
+      }
+    }
+
+    document.getElementById("openAdminBtn").addEventListener("click", openAdminModal);
+    document.getElementById("emptyAddPlayerBtn").addEventListener("click", openAdminModal);
+    document.getElementById("closeAdminBtn").addEventListener("click", () => {
+      document.getElementById("adminModal").classList.remove("open");
+    });
+
+    document.getElementById("unlockAdminBtn").addEventListener("click", () => {
+      const entered = document.getElementById("pinInput").value.trim();
+      if (entered === state.pin) {
+        adminUnlocked = true;
+        document.getElementById("pinInput").value = "";
+        openAdminModal();
+      } else {
+        document.getElementById("pinError").textContent = "رمز PIN غير صحيح.";
+      }
+    });
+
+    document.getElementById("addPlayerBtn").addEventListener("click", () => {
+      const nameInput = document.getElementById("newPlayerName");
+      const coinsInput = document.getElementById("newPlayerCoins");
+      const errEl = document.getElementById("addPlayerError");
+      const name = nameInput.value.trim();
+      const coins = Math.max(0, Math.floor(Number(coinsInput.value) || 0));
+
+      if (!name) {
+        errEl.textContent = "يرجى إدخال اسم اللاعب.";
+        return;
+      }
+      const duplicate = state.players.some(p => p.name.trim().toLowerCase() === name.toLowerCase());
+      if (duplicate) {
+        errEl.textContent = "يوجد لاعب بهذا الاسم بالفعل.";
+        return;
+      }
+
+      errEl.textContent = "";
+      const newId = "p_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+      state.players.push({ id: newId, name, avatar: selectedAvatar, coins });
+      if (!state.activePlayerId) state.activePlayerId = newId;
+      nameInput.value = "";
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("cancelDeleteBtn").addEventListener("click", () => {
+      pendingDeleteId = null;
+      document.getElementById("confirmDeleteModal").classList.remove("open");
+    });
+
+    document.getElementById("confirmDeleteBtn").addEventListener("click", () => {
+      if (pendingDeleteId) {
+        state.players = state.players.filter(p => p.id !== pendingDeleteId);
+        if (state.activePlayerId === pendingDeleteId) {
+          state.activePlayerId = state.players[0]?.id ?? null;
+        }
+        pendingDeleteId = null;
+        saveState();
+        renderAll();
+      }
+      document.getElementById("confirmDeleteModal").classList.remove("open");
+    });
+
+    document.getElementById("savePinBtn").addEventListener("click", () => {
+      const nextPin = document.getElementById("newPinInput").value.trim();
+      const msg = document.getElementById("pinSaveMsg");
+      if (nextPin.length < 4) {
+        msg.style.color = "#fca5a5";
+        msg.textContent = "أدخل رمزاً من 4 خانات على الأقل.";
+        return;
+      }
+      state.pin = nextPin;
+      document.getElementById("newPinInput").value = "";
+      msg.style.color = "#86efac";
+      msg.textContent = "تم تحديث رمز PIN بنجاح.";
+      saveState();
+    });
+
+    document.getElementById("saveCloudBtn").addEventListener("click", async () => {
+      state.cloudUrl = document.getElementById("cloudUrlInput").value.trim();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const msg = document.getElementById("cloudMsg");
+      if (!state.cloudUrl) {
+        updateSyncBadge(false, "وضع الحفظ المحلي");
+        msg.textContent = "تم الرجوع إلى وضع الحفظ المحلي.";
+        return;
+      }
+      msg.textContent = "جارٍ اختبار المزامنة...";
+      await pushCloudState();
+      await pullCloudState();
+      msg.textContent = "تم حفظ رابط المزامنة.";
+    });
+
+    renderPaytable();
+    renderAvatarPicker();
+    renderAll();
+    if (state.cloudUrl) pullCloudState();
+  </script>
+</body>
+</html>
